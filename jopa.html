@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sikiee visuals</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: url("bg.jpg") no-repeat center center/cover;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        color: white;
+        overflow: hidden;
+    }
+
+    .overlay {
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.65);
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        text-align: center;
+        margin-top: 120px;
+        max-width: 700px;
+        z-index: 10;
+    }
+
+    h1 {
+        font-size: 44px;
+        font-weight: 700;
+    }
+
+    h1 span {
+        color: #6aa6ff;
+    }
+
+    .subtitle {
+        margin-top: 15px;
+        color: #c7c7c7;
+        font-size: 18px;
+    }
+
+    .buttons {
+        margin-top: 30px;
+    }
+
+    button {
+        padding: 14px 30px;
+        border-radius: 25px;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+        margin: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .buy {
+        background: linear-gradient(90deg, #6ea8ff, #3f7cff);
+        color: white;
+        box-shadow: 0 0 20px rgba(100,150,255,0.4);
+    }
+
+    .buy:hover { transform: scale(1.05); }
+
+    .demo, .changelog-btn {
+        background: transparent;
+        border: 2px solid white;
+        color: white;
+    }
+
+    .demo:hover, .changelog-btn:hover {
+        background: white;
+        color: black;
+    }
+
+    /* === ChangeLog Modal === */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.85);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+
+    .modal.active {
+        display: flex;
+        opacity: 1;
+    }
+
+    .modal-content {
+        background: #111;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 800px;
+        max-height: 85vh;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+        border: 1px solid #333;
+    }
+
+    .modal-header {
+        padding: 20px 30px;
+        background: linear-gradient(90deg, #6ea8ff, #3f7cff);
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .modal-header h2 {
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    .close-btn {
+        background: none;
+        border: none;
+        font-size: 32px;
+        cursor: pointer;
+        color: white;
+        opacity: 0.8;
+    }
+
+    .close-btn:hover { opacity: 1; }
+
+    .modal-body {
+        padding: 30px;
+        max-height: 65vh;
+        overflow-y: auto;
+        background: #0e0e0e;
+    }
+
+    .modal-body::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .modal-body::-webkit-scrollbar-track {
+        background: #1a1a1a;
+        border-radius: 10px;
+    }
+
+    .modal-body::-webkit-scrollbar-thumb {
+        background: #6ea8ff;
+        border-radius: 10px;
+    }
+
+    .log-entry {
+        margin-bottom: 28px;
+        padding-bottom: 20px;
+        border-bottom: 1px dashed #333;
+    }
+
+    .log-entry:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .log-date {
+        display: inline-block;
+        background: #6ea8ff;
+        color: black;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 30px;
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .log-version {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #6ea8ff;
+    }
+
+    .log-list {
+        list-style: none;
+        padding-left: 10px;
+    }
+
+    .log-list li {
+        position: relative;
+        padding-left: 25px;
+        margin-bottom: 10px;
+        line-height: 1.5;
+        color: #ddd;
+    }
+
+    .log-list li::before {
+        content: "►";
+        position: absolute;
+        left: 0;
+        color: #6ea8ff;
+        font-weight: bold;
+    }
+
+    .added { color: #6fff6f; }
+    .fixed { color: #ffd066; }
+    .removed { color: #ff6b6b; }
+</style>
+</head>
+<body>
+
+<div class="overlay">
+    <div class="container">
+        <h1>Станьте лучшим с <span>Sikiee visuals</span></h1>
+        <p class="subtitle">
+            Лучший визуальный мод с красивыми эффектами и удивительными фичами по доступной цене
+        </p>
+
+        <div class="buttons">
+            <button class="buy" onclick="telegram()">Informations</button>
+            <button class="changelog-btn" onclick="openChangelog()">ChangeLog</button>
+            <button class="demo" onclick="youtube()">Youtube</button>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal" id="changelogModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>ChangeLog Sikiee visuals</h2>
+            <button class="close-btn" onclick="closeChangelog()">&times;</button>
+        </div>
+        <div class="modal-body">
+
+          
+           <div class="log-entry">
+                <div class="log-date">13 февраля 2025</div>
+                <div class="log-version">v1.0 - site</div>
+                <ul class="log-list">
+                    <li class="fixed">[/]Создан даный сайт</li>
+                    <li class="added">[/]Добавлена функция IventCord</li>
+                    <li class="fixed">[+]Поддержка визуалов на HW</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function telegram() {
+        window.location.href = "https://t.me/Sikieevisual";
+    }
+
+    function youtube() {
+        window.location.href = "https://www.youtube.com/@Sikieevisuals";
+    }
+
+    // ChangeLog
+    const modal = document.getElementById('changelogModal');
+
+    function openChangelog() {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeChangelog() {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeChangelog();
+        }
+    });
+</script>
+
+</body>
+</html>
